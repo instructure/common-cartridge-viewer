@@ -41,9 +41,10 @@ export default class App extends Component {
   handleSubmit = event => {
     event.preventDefault();
     const url = this.inputRef.value || "";
-    const extension = getExtension(url);
+    const [path] = url.split(/[?#]/, 1);
+    const extension = getExtension(path);
     const isCartridge = ["imscc", "zip"].includes(extension);
-    const isManifest = url.includes("imsmanifest.xml") && extension === "xml";
+    const isManifest = path.includes("imsmanifest.xml") && extension === "xml";
     if (isManifest) {
       window.location.href = `/?manifest=${encodeURIComponent(url)}`;
     } else if (isCartridge) {
